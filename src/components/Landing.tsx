@@ -1,144 +1,109 @@
-import React, { useState } from 'react';
-import { Upload, Link as LinkIcon, Info, Clapperboard } from 'lucide-react';
-import { motion } from 'framer-motion';
+import { useRef, useState } from 'react'
+import { ArrowDown, ArrowUpRight, Clapperboard, Github, Heart, LockKeyhole, Play, Upload } from 'lucide-react'
+import { Appearance } from './Appearance'
+import { Poster } from './Poster'
+import { demoCSV } from '../demo'
+import { getWrappedData, parseIMDBCSV } from '../imdbParser'
 
 interface LandingProps {
-    onDataLoaded: (csvContent: string, apiKey: string, year: number) => void;
+  onFile: (file: File) => void
+  onDemo: () => void
+  busy: boolean
+  error: string
+  postersAvailable?: boolean
 }
 
-export const Landing: React.FC<LandingProps> = ({ onDataLoaded }) => {
-    const apiKey = '19f84e11932abbc79e6d83f82d6d1045';
-    const [year, setYear] = useState(2025);
-    const [activeTab, setActiveTab] = useState<'upload' | 'link'>('upload');
+const sample = getWrappedData(parseIMDBCSV(demoCSV), new Date().getFullYear())
 
-    const handleFileUpload = (e: React.ChangeEvent<HTMLInputElement>) => {
-        const file = e.target.files?.[0];
-        if (!file) return;
-
-        const reader = new FileReader();
-        reader.onload = (event) => {
-            const content = event.target?.result as string;
-            onDataLoaded(content, apiKey, year);
-        };
-        reader.readAsText(file);
-    };
-
-    return (
-        <div className="min-h-screen bg-black text-white flex flex-col items-center justify-center p-6 bg-linear-to-b from-zinc-900 to-black">
-            <motion.div
-                initial={{ opacity: 0, y: 20 }}
-                animate={{ opacity: 1, y: 0 }}
-                className="max-w-2xl w-full text-center space-y-8"
-            >
-                <div className="space-y-2">
-                    <motion.div
-                        initial={{ scale: 0.8 }}
-                        animate={{ scale: 1 }}
-                        className="inline-block p-3 rounded-2xl bg-imdb-yellow text-black mb-4"
-                    >
-                        <Clapperboard size={48} strokeWidth={2.5} />
-                    </motion.div>
-                    <h1 className="text-6xl font-black tracking-tighter sm:text-7xl">
-                        IMDb <span className="text-imdb-yellow">Wrapped</span>
-                    </h1>
-                    <p className="text-zinc-400 text-lg sm:text-xl font-medium">
-                        Your cinematic year in review. Made by <a href="https://eamag.me" target="_blank" rel="noopener noreferrer" className="text-white hover:text-imdb-yellow transition-colors underline decoration-imdb-yellow/30 underline-offset-8">eamag.me</a>
-                    </p>
-                </div>
-
-                <div className="bg-zinc-900/50 border border-zinc-800 rounded-3xl p-8 backdrop-blur-xl space-y-6 shadow-2xl">
-                    <div className="grid grid-cols-1 gap-4">
-                        <div className="space-y-2 text-left">
-                            <label className="text-xs font-bold uppercase tracking-widest text-zinc-500 ml-1">Year</label>
-                            <input
-                                type="number"
-                                value={year}
-                                onChange={(e) => setYear(parseInt(e.target.value) || new Date().getFullYear())}
-                                placeholder="e.g. 2025"
-                                className="w-full bg-zinc-800/50 border border-zinc-700 rounded-xl px-4 py-3 focus:outline-hidden focus:ring-2 focus:ring-imdb-yellow transition-all text-sm"
-                            />
-                        </div>
-                    </div>
-
-                    <div className="flex flex-col sm:flex-row p-1 bg-zinc-800/50 rounded-xl border border-zinc-700 gap-1 sm:gap-0">
-                        <button
-                            onClick={() => setActiveTab('upload')}
-                            className={`flex-1 flex items-center justify-center gap-2 py-3 sm:py-2.5 rounded-lg text-sm font-bold transition-all ${activeTab === 'upload' ? 'bg-zinc-700 text-white shadow-lg' : 'text-zinc-500 hover:text-zinc-300'
-                                }`}
-                        >
-                            <Upload size={16} className="shrink-0" />
-                            CSV Upload
-                        </button>
-                        <button
-                            onClick={() => setActiveTab('link')}
-                            className={`flex-1 flex items-center justify-center gap-2 py-3 sm:py-2.5 rounded-lg text-sm font-bold transition-all ${activeTab === 'link' ? 'bg-zinc-700 text-white shadow-lg' : 'text-zinc-500 hover:text-zinc-300'
-                                }`}
-                        >
-                            <LinkIcon size={16} className="shrink-0" />
-                            Public Ratings Link
-                        </button>
-                    </div>
-
-                    <div className="min-h-[200px] flex flex-col items-center justify-center border-2 border-dashed border-zinc-800 rounded-2xl p-8 bg-black/20">
-                        {activeTab === 'upload' ? (
-                            <div className="space-y-4 w-full">
-                                <div className="text-zinc-400 text-sm space-y-4">
-                                    <p>1. Open <a href="https://www.imdb.com" target="_blank" className="text-imdb-yellow hover:underline">imdb.com</a> and go to your <b>Profile</b> (top right).</p>
-                                    <p>2. Click on <b>"Your ratings"</b>.</p>
-                                    <p>3. Click the <b>"Export" <svg xmlns="http://www.w3.org/2000/svg" width="18" height="18" viewBox="0 0 24 24" fill="currentColor" className="inline-block mb-1 mx-1"><path d="M19 13v5c0 .55-.45 1-1 1H6c-.55 0-1-.45-1-1v-5c0-.55-.45-1-1-1s-1 .45-1 1v6c0 1.1.9 2 2 2h14c1.1 0 2-.9 2-2v-6c0-.55-.45-1-1-1s-1 .45-1 1zm-6-.33l1.88-1.88a.996.996 0 1 1 1.41 1.41l-3.59 3.59a.996.996 0 0 1-1.41 0L7.7 12.2a.996.996 0 1 1 1.41-1.41L11 12.67V4c0-.55.45-1 1-1s1 .45 1 1v8.67z"></path></svg></b> button (top right of the list).</p>
-                                    <p>4. You'll be redirected to the <a href="https://www.imdb.com/exports/" target="_blank" className="text-imdb-yellow hover:underline">exports page</a>. Download the <b>.csv</b> and upload it here.</p>
-                                </div>
-                                <label className="flex flex-col items-center justify-center w-full h-32 border-2 border-zinc-800 border-dashed rounded-xl cursor-pointer hover:bg-zinc-800/20 transition-all hover:border-imdb-yellow group">
-                                    <div className="flex flex-col items-center justify-center pt-5 pb-6">
-                                        <Upload className="text-zinc-500 group-hover:text-imdb-yellow mb-3 transition-colors" size={32} />
-                                        <p className="mb-2 text-sm text-zinc-400"><span className="font-semibold">Click to upload</span> or drag and drop</p>
-                                        <p className="text-xs text-zinc-500">IMDB Ratings CSV (ratings.csv)</p>
-                                    </div>
-                                    <input type="file" className="hidden" accept=".csv" onChange={handleFileUpload} disabled={!apiKey} />
-                                </label>
-                            </div>
-                        ) : (
-                            <div className="space-y-4 w-full text-center">
-                                <div className="bg-zinc-800/50 p-4 rounded-xl flex items-start gap-3 text-left">
-                                    <Info className="text-imdb-yellow flex-shrink-0" size={20} />
-                                    <p className="text-xs text-zinc-400 leading-relaxed">
-                                        Note: Due to browser security (CORS), direct fetching of public links doesn't work. Please help me fix it on <a href="https://github.com/eamag/imdb_wrapped" target="_blank" className="text-white hover:text-imdb-yellow font-bold underline transition-colors">Github</a>!
-                                        CSV upload is the most reliable method. To use a link, ensure your ratings are set to <b>Public</b>.
-                                    </p>
-                                </div>
-                                <input
-                                    type="text"
-                                    placeholder="https://www.imdb.com/user/urXXXXXXXX/ratings/"
-                                    className="w-full bg-zinc-800/50 border border-zinc-700 rounded-xl px-4 py-4 focus:outline-hidden focus:ring-2 focus:ring-imdb-yellow transition-all text-sm font-mono"
-                                    disabled
-                                />
-                                <button className="w-full py-4 bg-zinc-800 text-zinc-500 font-bold rounded-xl cursor-not-allowed border border-zinc-700">
-                                    Fetch Ratings (CORS issue, help to fix it on <a href="https://github.com/eamag/imdb_wrapped" target="_blank" className="text-white hover:text-imdb-yellow font-bold underline transition-colors">Github</a>!)
-                                </button>
-                            </div>
-                        )}
-                    </div>
-                </div>
-
-                <div className="grid grid-cols-1 sm:grid-cols-2 gap-8 pt-12">
-                    <div className="p-6 rounded-3xl bg-zinc-900/40 border border-white/5 backdrop-blur-sm text-center">
-                        <div className="text-imdb-yellow font-black uppercase tracking-widest text-[10px] mb-2">Private</div>
-                        <p className="text-zinc-500 text-xs leading-relaxed">No data leaves your browser. All parsing happens locally.</p>
-                    </div>
-                    <div className="p-6 rounded-3xl bg-zinc-900/40 border border-white/5 backdrop-blur-sm text-center">
-                        <div className="text-white font-black uppercase tracking-widest text-[10px] mb-2">Open Source</div>
-                        <p className="text-zinc-500 text-xs leading-relaxed">
-                            Contribute on <a href="https://github.com/eamag/imdb_wrapped" target="_blank" rel="noopener noreferrer" className="text-white font-bold underline hover:text-imdb-yellow transition-colors">Github</a> to add features.
-                        </p>
-                    </div>
-                </div>
-
-                <div className="mt-16 text-center">
-                    <p className="text-zinc-700 text-[10px] uppercase tracking-[0.2em] max-w-sm mx-auto leading-relaxed opacity-60">
-                        IMDB Wrapped is a fan project and is not affiliated with IMDb.com. Metadata by <a href="https://www.themoviedb.org/" target="_blank" rel="noopener noreferrer" className="text-zinc-600 underline hover:text-white transition-colors">TMDB</a>.
-                    </p>
-                </div>
-            </motion.div>
-        </div>
-    );
-};
+export function Landing({ onFile, onDemo, busy, error, postersAvailable }: LandingProps) {
+  const input = useRef<HTMLInputElement>(null)
+  const [dragging, setDragging] = useState(false)
+  return (
+    <div className="landing"
+      onDragOver={event => {
+        event.preventDefault()
+        if (event.dataTransfer.types.includes('Files')) setDragging(true)
+      }}
+      onDragLeave={event => {
+        if (!event.currentTarget.contains(event.relatedTarget as Node | null)) setDragging(false)
+      }}
+      onDrop={event => {
+        event.preventDefault()
+        setDragging(false)
+        const file = event.dataTransfer.files[0]
+        if (file && !busy) onFile(file)
+      }}
+    >
+      {dragging && <div className="drop-hint"><Upload size={42}/>Drop your ratings CSV here</div>}
+      <header className="masthead page-width">
+        <div className="wordmark"><Clapperboard aria-hidden size={28} strokeWidth={2.4}/>IMDb Wrapped</div>
+        <nav aria-label="Main">
+          <a href="#guide">How it works <ArrowDown size={15}/></a>
+          <Appearance/>
+          <a href="https://github.com/eamag/imdb_wrapped" aria-label="Source on GitHub" title="Source on GitHub"><Github size={21}/></a>
+        </nav>
+      </header>
+      <main className="page-width">
+        <section className="hero">
+          <div className="pitch">
+            <h1>Your year<br/><span>in movies.</span></h1>
+            <p className="dek">Turn your IMDb ratings into a story. See how your taste changed, then make a movie poster starring your favorites.</p>
+            <div className="actions">
+              <input hidden ref={input} type="file" accept=".csv,text/csv" aria-label="IMDb ratings CSV"
+                onChange={event => {
+                  const file = event.target.files?.[0]
+                  event.target.value = ''
+                  if (file) onFile(file)
+                }}
+              />
+              <button disabled={busy} className="action primary" onClick={() => input.current?.click()}>
+                <Upload size={19} strokeWidth={2.4}/>{busy ? 'Reading file…' : 'Choose ratings CSV'}
+              </button>
+              <button disabled={busy} className="action secondary" onClick={onDemo}>
+                <Play size={16} fill="currentColor"/>Try demo
+              </button>
+            </div>
+            {error && <p role="alert" className="notice">{error}</p>}
+            <p className="privacy"><LockKeyhole size={15}/>Your file stays on this device. No sign-up.</p>
+            {postersAvailable && <p className="poster-privacy">Featured IMDb title IDs are sent to TMDB to load posters.</p>}
+          </div>
+          {sample && <button className="poster-stack" aria-label="Play the sample recap" onClick={onDemo} disabled={busy}>
+            <span className="back-print" aria-hidden="true"/>
+            <span className="film-strip" aria-hidden="true"/>
+            <Poster data={sample}/>
+          </button>}
+        </section>
+        <section id="guide" aria-labelledby="guide-heading">
+          <h2 id="guide-heading">How it works</h2>
+          <ol className="steps">
+            <li>
+              <h3>Export your ratings</h3>
+              <p>On <a href="https://www.imdb.com/" target="_blank" rel="noreferrer">IMDb <ArrowUpRight/></a>, open your profile menu, choose <b>Your Ratings</b> and click <b>Export</b> at the top right.</p>
+            </li>
+            <li>
+              <h3>Choose a year</h3>
+              <p>Download the CSV from <a href="https://www.imdb.com/exports/" target="_blank" rel="noreferrer">Exports <ArrowUpRight/></a> and drop it here. Switch between years in the same file.</p>
+            </li>
+            <li>
+              <h3>Share your recap</h3>
+              <p>Compare years, share a slide or design a printable poster with your name in the credits.</p>
+            </li>
+          </ol>
+        </section>
+      </main>
+      <footer className="page-width credits">
+        <p>Made by <a href="https://eamag.me/">eamag</a>. An independent fan project, unaffiliated with IMDb.</p>
+        <a href="https://eamag.me/2025/recaps-list">More year-end recaps <ArrowUpRight size={15}/></a>
+        <a className="sponsor" href="https://github.com/sponsors/eamag" target="_blank" rel="noopener noreferrer">
+          <Heart size={15} fill="currentColor" aria-hidden="true"/>Sponsor on GitHub
+        </a>
+        {postersAvailable && <div className="tmdb-credit">
+          <a href="https://www.themoviedb.org/" target="_blank" rel="noopener noreferrer">
+            <img src="./tmdb.svg" width="45" height="33" alt="TMDB"/>
+          </a>
+          <p>This product uses the TMDB API but is not endorsed or certified by TMDB.</p>
+        </div>}
+      </footer>
+    </div>
+  )
+}

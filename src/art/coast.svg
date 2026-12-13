@@ -1,0 +1,31 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 600 680" preserveAspectRatio="xMidYMid slice">
+  <defs>
+    <linearGradient id="sky" x2="0" y2="1"><stop stop-color="#ffe7af"/><stop offset="1" stop-color="#fff3d9"/></linearGradient>
+    <linearGradient id="water" x2="0" y2="1"><stop stop-color="#60d1c7"/><stop offset=".55" stop-color="#18a8ac"/><stop offset="1" stop-color="#065778"/></linearGradient>
+    <g id="villa"><path fill="#ffe6bc" d="M0 0h44v42H0z"/><path fill="#ed643f" d="M-5 0h55L40-9H7Z"/><path fill="#d39056" d="M31 0h13v42H31z"/><path stroke="#203849" stroke-width="5" d="M9 8v9m12-9v9M9 23v9m12-9v9"/></g>
+    <path id="pine" d="M0 0q-18-52 2-126Q20-45 0 0" fill="#113f42"/>
+    <filter id="noise"><feTurbulence type="fractalNoise" baseFrequency=".62" numOctaves="3"/><feColorMatrix type="saturate" values="0"/></filter>
+  </defs>
+  <path fill="url(#sky)" d="M0 0h600v680H0z"/>
+  <circle fill="#fa6938" r="83" cx="389" cy="355"/>
+  <path fill="#fffce6" d="M0 295q25-28 54-19 35-64 86-20 37-8 53 28 36-9 84 16H0Zm600-15q-45-42-85-6-30-3-49 18h134ZM248 336q47-9 74-2 11-24 51-12 22-7 49 14Z"/>
+  <path d="M210 295q13-3 17 6 4-13 14-11m-5-18q8-4 13 3 4-8 11-7" fill="none" stroke="#244450" stroke-width="3"/>
+  <path fill="#72b7ad" d="M600 317 500 349 463 350 397 383 135 383 0 299V430H600Z"/>
+  <path fill="#2a898c" d="M600 340 525 355 481 386 440 393 387 402H600Z"/>
+  <path fill="url(#water)" d="M0 402h600v278H0z"/>
+  <path d="M366 406h90m-115 7h74m-50 9h98m-83 9h56m-53 8h33m-79 75h89M213 567h209m-12 25h91m-212-46h32m11 0h21" stroke="#ffefbe" stroke-width="3"/>
+  <path d="M0 238 76 292 153 303 230 363 297 382 325 421 0 474Z" fill="#ec9c59"/>
+  <use href="#villa" transform="translate(116 301) scale(.7)"/><use href="#villa" x="147" y="309"/><use href="#villa" x="184" y="321"/>
+  <use href="#villa" x="128" y="336"/><use href="#villa" x="232" y="363"/><use href="#villa" x="183" y="356"/>
+  <path fill="#b64b32" d="m0 278 95 50 93 49 36 9 67 33 12 35-50 6-29 60-224 49Z"/>
+  <path fill="#f3be66" d="M133 350 200 370 222 394 259 405 268 439 214 474 180 535 136 532 163 460 150 432 175 403Z"/>
+  <use href="#villa" transform="translate(89 392) scale(1.3)"/>
+  <path fill="#176263" d="M0 304 71 359 95 437 165 476 187 544 114 602 0 650Z"/>
+  <use href="#pine" transform="translate(73 472) scale(1.9)"/><use href="#pine" transform="translate(115 479) scale(1.3)"/>
+  <path fill="#123b41" d="M0 470q111 7 142 96l104 114H0ZM600 573l-41-10-19 38-129 79h189Z"/>
+  <path fill="#fff3d1" d="M390 454v87h-63q30-23 63-87Zm7 20 27 65h-27Z"/>
+  <path fill="#f15734" d="M392 448v23l25-13Zm-70 99h111l-20 13h-74Z"/>
+  <path fill="#075375" d="M333 559h88l39 5H348l25 5-64-1Z"/>
+  <path d="M0 614q142-25 232 65H0Zm600-25q-70-30-103 44-43-34-118 47h221" fill="#092934"/>
+  <path filter="url(#noise)" opacity=".32" d="M0 0h600v680H0z" style="mix-blend-mode:overlay"/>
+</svg>

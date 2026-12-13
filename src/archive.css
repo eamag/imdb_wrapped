@@ -1,0 +1,62 @@
+.print-invite { display: flex; align-items: center; justify-content: space-between; gap: 14px; padding-block: 22px; border-block: 1px solid var(--rule); margin-top: 28px; flex-wrap: wrap; }
+.print-invite .action { min-height: 46px; font-size: 15px; }
+.archive { display: none; }
+@media print {
+  .recap:has(.explore) :is(.work-header, .import-note), .explore > :not(.archive) { display: none; }
+  .recap:has(.explore), .explore { width: 210mm; margin: 0; padding: 0; max-width: none; min-height: 0; background: none; }
+  .archive {
+    display: block;
+    color-scheme: light;
+    color: #182528;
+    print-color-adjust: exact;
+    -webkit-print-color-adjust: exact;
+    --red: #c34120;
+    --teal: #096c66;
+  }
+  .archive article {
+    background: #faf6ed;
+    padding: 14mm 16mm 11mm;
+    height: 296.5mm;
+    display: flex;
+    flex-direction: column;
+    break-inside: avoid;
+  }
+  .archive article + article { break-before: page; }
+  .archive header, .archive footer, .year-row, .archive li, .archive-key, .archive-highlight {
+    display: flex;
+    align-items: center;
+  }
+  .archive header, .archive footer { gap: 8px; font-size: 13pt; font-weight: 850; }
+  .archive header { border-bottom: 2px solid; padding-bottom: 5mm; }
+  .archive header svg, .archive em { color: var(--red); font-style: normal; }
+  .archive header b { font: 16pt Anton, sans-serif; margin-left: 4mm; }
+  .archive header span, .archive footer { font-size: 9pt; text-transform: uppercase; letter-spacing: .12em; }
+  .archive header span, .archive footer span { margin-left: auto; }
+  .archive footer { border-top: 1px solid; padding-top: 4mm; margin-top: auto; }
+  .archive h1 { font: 400 53pt/1.15 Anton, sans-serif; letter-spacing: -.015em; text-transform: uppercase; margin: 9mm 0 3mm; }
+  .archive h2 { font-size: 19pt; margin: 0; }
+  .archive small, .archive p { font-size: 11pt; color: #495252; }
+  .archive-totals { display: grid; grid-template-columns: repeat(4, 1fr); gap: 5mm; border-block: 1px solid; padding: 6mm 0; margin: 8mm 0 10mm; }
+  .archive-totals div { font-size: 9pt; text-transform: uppercase; font-weight: 800; letter-spacing: .09em; }
+  .archive-totals b { display: block; font: 32pt/1.4 Anton, sans-serif; }
+  .archive-key { gap: 6mm; margin-top: 2mm; color: var(--red); font-size: 11pt; }
+  .archive-key b + b { color: var(--teal); }
+  .plot-area { position: relative; height: 64mm; margin: 9mm 2mm 10mm 7mm; }
+  .plot-area span { position: absolute; width: 100%; border-top: 1px solid #16262a25; text-indent: -7mm; font-size: 9pt; line-height: 0; }
+  .plot-area b { position: absolute; top: 104%; transform: translateX(-50%); font-size: 9pt; }
+  .plot-area svg { position: absolute; inset: 0; width: 100%; height: 100%; overflow: visible; }
+  .archive-highlight { gap: 9mm; margin: 8mm 0; border-top: 1px solid #18252852; padding-top: 6mm; }
+  .archive-highlight b { display: block; color: var(--teal); font: 34pt Anton, sans-serif; }
+  .archive-highlight strong { font-size: 17pt; }
+  .archive-highlight p { max-width: 116mm; overflow-wrap: anywhere; }
+  .archive-list { margin-top: 9mm; }
+  .year-row { height: 29mm; border-top: 1px solid #18252842; gap: 6mm; }
+  .year-row > div { width: 43mm; }
+  .year-row > div b { color: var(--teal); font: 25pt/1.3 Anton, sans-serif; }
+  .year-row small { display: block; font-size: 9pt; }
+  .year-row ol { min-width: 0; flex: 1; }
+  .year-row li { justify-content: space-between; font-size: 11pt; line-height: 1.7; font-weight: 550; gap: 8px; }
+  .year-row li:first-child { font-weight: 800; }
+  .year-row li span { white-space: nowrap; text-overflow: ellipsis; overflow: hidden; }
+  .year-row li strong { white-space: nowrap; color: var(--red); }
+}

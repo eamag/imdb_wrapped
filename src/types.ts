@@ -3,6 +3,7 @@ export interface IMDBRating {
     YourRating: number;
     DateRated: string;
     Title: string;
+    OriginalTitle?: string;
     URL: string;
     TitleType: string;
     IMDbRating: number;
@@ -44,5 +45,4 @@ export interface WrappedData {
     oldestTitle: IMDBRating;
     newestTitle: IMDBRating;
     bingeStreak: { date: string; count: number };
-    topActors?: { name: string; count: number }[];
 }

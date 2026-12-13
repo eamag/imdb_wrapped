@@ -1,0 +1,35 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 600 680" preserveAspectRatio="xMidYMid slice">
+  <defs>
+    <linearGradient id="sky" x2="0" y2="1"><stop stop-color="#15172d"/><stop offset=".35" stop-color="#383c83"/><stop offset=".78" stop-color="#fc6e8d"/></linearGradient>
+    <linearGradient id="sea" x2="0" y2="1"><stop stop-color="#f28b94"/><stop offset=".25" stop-color="#7964ad"/><stop offset=".67" stop-color="#2b3669"/><stop offset="1" stop-color="#151934"/></linearGradient>
+    <pattern id="lights" width="36" height="36" patternUnits="userSpaceOnUse">
+      <path d="M2 4h6m5 11h4m5-10h8M6 28h6m15 3h4" stroke="#ffd5a0" stroke-width="3"/>
+      <path d="M14 5h3M2 16h5m12 8h6" stroke="#8ee7ff" stroke-width="2"/>
+    </pattern>
+    <pattern id="stars" patternUnits="userSpaceOnUse" width="191" height="145" fill="#fff7d0">
+      <circle cx="160" cy="30" r="1.6"/><circle cx="100" cy="115" r="1"/><circle cx="32" cy="75" r="1.3"/>
+      <path d="M50 15v10m-5-5h10" stroke="#fff7d0"/>
+    </pattern>
+    <path id="towers" d="M0 297h51v95h43v-43h43v88h43v-59h11v-17h7v-15h7v-38h3v38h7v15h8v17h12v69h41v-31h29v40h62v-34h21v-34h11v-9h29v73h27V324h22v-14h40v122h21V284h62v224H0Z"/>
+    <filter id="noise"><feTurbulence type="fractalNoise" baseFrequency=".53" numOctaves="3"/><feColorMatrix type="saturate" values="0"/></filter>
+  </defs>
+  <path fill="url(#sky)" d="M0 0h600v680H0z"/>
+  <path fill="url(#stars)" d="M0 0h600v390H0z"/>
+  <circle fill="#fff1dd" cx="310" cy="356" r="74"/>
+  <path fill="#f29faa" d="M170 363h148l-59 5h-58zm159 19h134l-20 4h-98z"/>
+  <path fill="#694884" d="M0 309h84v19h26v-28h17v112h123v-20h21v53h63v-24h25v-24h16v-9h11v-21h51v-40h58v39h105v135H0z"/>
+  <use href="#towers" fill="#2a2554"/><use href="#towers" fill="url(#lights)" opacity=".68"/>
+  <path fill="url(#sea)" d="M0 496h600v184H0z"/>
+  <path d="M0 510h108m13 0h73m74 4h69m-59 8h28m11 0h45m-87 10h62m-36 14h39m-2-44h116m7 6h139" stroke="#ffd1aa" stroke-width="3"/>
+  <path fill="#151931" d="M0 274h30v153h52v30h49v51h58v17H0Zm600 24h-26v91h-52v42h-47v43h-26v37h-82v14h233Z"/>
+  <path fill="url(#lights)" d="M0 455h121v55H0Zm534-45h66v95h-66Z"/>
+  <path fill="none" stroke="#151733" stroke-width="4" d="M0 304q60 157 165 69 20 117 141 117t138-117q108 109 156-25"/>
+  <path d="M165 392v112m-16-112v112m291-113v114m12-114v114" stroke="#171830" stroke-width="6"/>
+  <path d="M0 487h600" stroke="#ffbd91" stroke-width="4"/><path d="M0 494h600" stroke="#171830" stroke-width="10"/>
+  <path fill="#11162c" d="M0 559h600v10H0zM0 612h600v68H0Z"/>
+  <path stroke="#181730" stroke-width="4" d="M40 565v50m80-50v50m80-50v50m80-50v50m80-50v50m80-50v50m80-50v50m70-50v50"/>
+  <path fill="#0a1125" d="M278 543h19l15 52h-11l3 18h-8l-9-24-5 24h-11l6-24h-14Z"/>
+  <path d="M228 537q49-66 104-13l-31 3-27 7-20-1Z" fill="#ff3d56"/><path d="M279 503q25 2 53 21l-31 3Z" fill="#cf1e42"/>
+  <path d="M234 658l86 4-29 6-93 3Zm54-27h56l-40 7h-41Z" fill="#ff5264" opacity=".38"/>
+  <path filter="url(#noise)" opacity=".32" d="M0 0h600v680H0z" style="mix-blend-mode:overlay"/>
+</svg>
